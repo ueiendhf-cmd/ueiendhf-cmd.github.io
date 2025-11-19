@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Арсений Викентьевич — ковры & выбивалки</title>
+  <meta name="description" content="Персональная страница Арсения Викентьевича — 21 год. Экспериментирую с выбивалками для ковров и коврами. Веселый параллакс, анимация и современный UI." />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Simple CSS reset + styles -->
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#ffb86b;
+      --accent2:#7ee7c7;
+      --muted: #9aa3b2;
+      --glass: rgba(255,255,255,0.045);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #071024 60%);
+      color: #e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.4;
+    }
+
+    /* Container */
+    .wrap{max-width:1100px;margin:0 auto;padding:40px 20px;}
+
+    /* Top nav */
+    header{
+      position:fixed;left:0;right:0;top:18px;z-index:60;
+      display:flex;align-items:center;justify-content:center;
+      pointer-events:none;
+    }
+    .nav{
+      pointer-events:auto;
+      background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:8px 16px;border-radius:999px;display:flex;gap:12px;align-items:center;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+    }
+    .nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
+    .nav a:hover{color:var(--accent1);transform:translateY(-2px)}
+
+    /* Hero */
+    .hero{
+      min-height:90vh;
+      display:grid;grid-template-columns: 1fr 460px;
+      gap:36px;align-items:center;padding-top:40px;
+      position:relative;overflow:visible;
+    }
+    .hero-left{padding:60px 20px 60px 0}
+    h1{
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 5.6vw, 56px);
+      letter-spacing:-0.02em;margin:0 0 12px;color:linear-gradient(90deg,var(--accent1),var(--accent2));
+    }
+    .sub{color:var(--muted);font-size:16px;margin-bottom:18px}
+
+    .cta-row{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;
+      background:linear-gradient(90deg,var(--accent1), #ffd6a3);color:#071024;font-weight:700;
+      border:none;cursor:pointer;box-shadow: 0 8px 30px rgba(255,184,107,0.12);text-decoration:none;
+      transform:translateZ(0);transition:transform .28s cubic-bezier(.2,.9,.26,1), box-shadow .28s;
+    }
+    .btn:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(12,13,20,0.45)}
+    .ghost{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 14px;border-radius:12px;
+    }
+
+    /* Card on right */
+    .persona-card{
+      position:relative;padding:28px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);box-shadow: 0 10px 50px rgba(2,6,23,0.6);
+      overflow:hidden;
+    }
+    .avatar{
+      width:120px;height:120px;border-radius:18px;background:
+       linear-gradient(135deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;
+      font-weight:800;font-size:28px;color:#05202a;margin-bottom:18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    }
+    .meta{font-weight:700;font-size:20px}
+    .meta small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:6px}
+    .pill{display:inline-block;margin-top:14px;padding:8px 10px;border-radius:999px;background:var(--glass);font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    /* Floating decor shapes */
+    .shapes{position:absolute;inset:0;pointer-events:none;z-index:1}
+    .shape{
+      position:absolute;border-radius:50%;filter:blur(18px);opacity:0.9;mix-blend-mode:screen;
+    }
+    .shape.s1{width:320px;height:320px;left:-60px;top:10vh;background:radial-gradient(circle at 30% 30%, rgba(255,184,107,0.9), rgba(255,120,90,0.05))}
+    .shape.s2{width:220px;height:220px;right:-80px;top:22vh;background:radial-gradient(circle at 70% 30%, rgba(126,231,199,0.9), rgba(90,180,160,0.03))}
+    .shape.s3{width:420px;height:420px;left:50%;transform:translateX(-50%);bottom:-120px;background:linear-gradient(90deg, rgba(21,32,66,0.8), rgba(6,10,22,0.05))}
+
+    /* Sections */
+    section{padding:120px 0;position:relative;z-index:2}
+    .section-title{display:flex;align-items:end;gap:12px;margin-bottom:28px}
+    .section-title h2{margin:0;font-size:20px;letter-spacing:0.02em}
+    .section-title span{color:var(--muted);font-size:13px}
+
+    /* Cards grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .project{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,0.03);
+      transition:transform .36s cubic-bezier(.2,.9,.26,1), box-shadow .36s;
+      overflow:hidden;position:relative;
+    }
+    .project:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(2,6,23,0.6)}
+    .project-visual{height:160px;border-radius:10px;background:
+      conic-gradient(from 180deg at 50% 50%, rgba(255,184,107,0.12), rgba(126,231,199,0.08));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);margin-bottom:12px}
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);font-size:12px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* Contact */
+    .contact-card{display:flex;gap:18px;align-items:center;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .mail-btn{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent2), #b9fff0);color:#062426;font-weight:700;text-decoration:none;border:none}
+    .muted-note{color:var(--muted);font-size:14px}
+
+    /* Footer */
+    footer{padding:40px 0;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px;padding-top:90px}
+      .hero-left{order:2}
+      .persona-card{order:1}
+      header{top:12px}
+    }
+
+    /* small micro-animations */
+    .float {
+      animation: floaty 6s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%{ transform: translateY(0px)}
+      50%{ transform: translateY(-10px)}
+      100%{ transform: translateY(0px)}
+    }
+
+    /* accessibility focus */
+    a:focus, button:focus { outline: 3px solid rgba(126,231,199,0.18); outline-offset:4px; border-radius:8px }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Главная навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-left">
+        <div style="max-width:700px;">
+          <h1 style="font-weight:800">Арсений Викентьевич</h1>
+          <div class="sub">Мне 21 год — исследую мир ковров: выбивалки, текстуры, реставрации и весёлые эксперименты с традицией.</div>
+
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+            <a class="btn" href="#contact" aria-label="Написать Арсению">
+              ✉️ Написать мне
+            </a>
+            <a class="ghost" href="#projects">Мои идеи & эксперименты</a>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:14px;display:flex;gap:12px;align-items:center">
+            <div class="pill">Возраст: 21</div>
+            <div class="pill">Интерес: выбивалки для ковров • ковры</div>
+            <div class="pill">Стили: современный • ремесленный • игровой</div>
+          </div>
+
+          <div style="margin-top:26px;color:var(--muted);font-size:14px;max-width:680px">
+            Хочу создавать вещи, которые шевелят память: простые механические выбивалки и красивые ковры — от реставрации до новых форм.
+            Здесь я демонстрирую идеи, прототипы и весёлые эксперименты.
+          </div>
+        </div>
+      </div>
+
+      <aside class="persona-card float" aria-hidden="false" role="region" aria-label="Карточка Арсения">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="avatar" aria-hidden="true">АВ</div>
+          <div>
+            <div class="meta">Арсений Викентьевич</div>
+            <small class="muted-note">21 год — энтузиаст ковров и выбивалок</small>
+            <div style="margin-top:8px">
+              <span class="tag">Экспериментатор</span>
+              <span class="tag" style="margin-left:6px">Ручная работа</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">
+          Люблю механические вещи, звук трения ковра, и то, как пыль может открыть истории. Здесь — мои заметки, наброски и небольшие проекты.
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+          <!-- NOTE: replace email address 'arseniy@yourmail.com' with your real email -->
+          <a class="mail-btn" href="mailto:arseniy@yourmail.com" aria-label="Отправить письмо Арсению">
+            ✉️ Написать: arseniy@yourmail.com
+          </a>
+
+          <a class="btn" href="#projects" style="background:linear-gradient(90deg,var(--accent2), #b9fff0);">Посмотреть проекты</a>
+        </div>
+
+        <div style="margin-top:16px;font-size:13px;color:var(--muted)">
+          Можете кликнуть «Написать» — откроется почтовый клиент. Замените email в коде, если нужно.
+        </div>
+      </aside>
+
+      <!-- decorative shapes -->
+      <div class="shapes" aria-hidden="true">
+        <div class="shape s1 float" data-speed="0.6"></div>
+        <div class="shape s2" data-speed="0.95"></div>
+        <div class="shape s3" data-speed="0.4"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-title">
+        <h2 id="about-title">Обо мне</h2>
+        <span>Немного контекста</span>
+      </div>
+
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+        <div style="flex:1;min-width:300px">
+          <p style="color:var(--muted)">Я — Арсений, 21 год. Увлекаюсь традиционными ремёслами и механикой. Вдохновение — звук выбивалки, фактура ворса и причудливые сочетания узоров. Люблю превращать старые вещи в новые истории.</p>
+
+          <h3 style="margin-top:18px">Что я пробую</h3>
+          <ul style="color:var(--muted);line-height:1.7">
+            <li>Изучение конструкции выбивалок для ковров</li>
+            <li>Реставрация и чистка ковров — аккуратно и с уважением к ткани</li>
+            <li>Проектирование простых инструментов и настольных прототипов</li>
+            <li>Эксперименты с текстурами и цветами</li>
+          </ul>
+        </div>
+
+        <div style="width:360px;min-width:260px">
+          <div class="contact-card" style="flex-direction:column;align-items:flex-start">
+            <div style="display:flex;align-items:center;gap:14px;width:100%">
+              <div style="width:62px;height:62px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#062426">А</div>
+              <div>
+                <div style="font-weight:700">Арсений Викентьевич</div>
+                <div style="color:var(--muted);font-size:13px">Энтузиаст выбивалок и ковров</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;width:100%">
+              <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Кнопка электронной почты</div>
+              <a class="mail-btn" href="mailto:arseniy@yourmail.com">✉️ arseniy@yourmail.com</a>
+              <div style="margin-top:8px;color:var(--muted);font-size:12px">Нажмите, чтобы отправить сообщение.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-title">
+        <h2 id="projects-title">Проекты и идеи</h2>
+        <span>Мини-галерея экспериментов</span>
+      </div>
+
+      <div class="grid">
+        <article class="project" tabindex="0" aria-label="Выбивалка — Концепт">
+          <div class="project-visual">Выбивалка — деревянный прототип</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Выбивалка — Концепт</div>
+              <div style="color:var(--muted);font-size:13px">Простой стенд, усиление удара резонансом</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tag">Прототип</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:8px">2025</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" tabindex="0" aria-label="Ковер — Текстура">
+          <div class="project-visual">Ковер — текстура и узор</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Ковер — Текстура</div>
+              <div style="color:var(--muted);font-size:13px">Эксперименты с ворсом и цветовыми переходами</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tag">Текстиль</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:8px">В разработке</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" tabindex="0" aria-label="Ручная реставрация">
+          <div class="project-visual">Реставрация — мелкая ручная работа</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Ручная реставрация</div>
+              <div style="color:var(--muted);font-size:13px">Сохранение узора и конструкции ковра</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tag">Ремесло</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:8px">Практика</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" tabindex="0" aria-label="Звуковое исследование">
+          <div class="project-visual">Звук выбивалки — запись</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Звуковое исследование</div>
+              <div style="color:var(--muted);font-size:13px">Аудиозаписи для анализа механики</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tag">Аудио</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:8px">Эксперимент</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-title">
+        <h2 id="contact-title">Контакты</h2>
+        <span>Напишите мне</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start">
+        <div>
+          <p style="color:var(--muted)">Если хотите обсудить проект, предложить старый ковёр для реставрации или просто поболтать о выбивалках — напишите мне. Я отвечаю на все честные и добрые сообщения.</p>
+
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+            <!-- replace email before publishing -->
+            <a class="mail-btn" href="mailto:arseniy@yourmail.com">✉️ arseniy@yourmail.com</a>
+            <a class="btn" href="#" onclick="scrollToTop(event)">⇧ Наверх</a>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:14px">
+            Коротко о безопасности: пожалуйста, не присылайте пароли и конфиденциальную информацию через почту.
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:12px">
+          <div class="persona-card" style="padding:16px">
+            <div style="font-weight:700">Поделиться идеей</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:8px">Опишите коротко идею / материал / что нужно — и я отвечу.</div>
+            <div style="margin-top:12px">
+              <a class="btn" href="mailto:arseniy@yourmail.com">Отправить письмо</a>
+            </div>
+          </div>
+
+          <div class="persona-card" style="padding:14px">
+            <div style="font-weight:700">Где искать меня</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:8px">Часто работаю офлайн с коврами — это ремесло. Контакты только через почту для организации встреч.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Арсений Викентьевич — Люблю выбивалки и ковры. Сделано с заботой и весельем.
+    </footer>
+  </main>
+
+  <!-- Scripts: parallax + small interactions -->
+  <script>
+    // set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // simple parallax for decorative shapes on mouse move & scroll
+    (function(){
+      const shapes = document.querySelectorAll('.shape');
+      // mouse parallax
+      document.addEventListener('mousemove', (e)=>{
+        const cx = window.innerWidth/2;
+        const cy = window.innerHeight/2;
+        const dx = (e.clientX - cx)/cx;
+        const dy = (e.clientY - cy)/cy;
+        shapes.forEach((el, idx)=>{
+          const speed = parseFloat(el.dataset.speed) || (0.4 + idx*0.2);
+          const tx = dx * 30 * speed;
+          const ty = dy * 18 * speed;
+          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        });
+      });
+
+      // scroll parallax subtle
+      window.addEventListener('scroll', ()=>{
+        const st = window.scrollY;
+        shapes.forEach((el, idx)=>{
+          const speed = (parseFloat(el.dataset.speed) || 0.6) * 0.4;
+          el.style.top = (el.offsetTop || 0) - st * speed + 'px';
+        });
+      });
+
+      // simple reveal on scroll for projects
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+            entry.target.style.transition = 'opacity .7s ease, transform .7s cubic-bezier(.2,.9,.26,1)';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.12});
+
+      document.querySelectorAll('.project').forEach((p)=>{
+        p.style.opacity = 0;
+        p.style.transform = 'translateY(18px)';
+        observer.observe(p);
+      });
+    })();
+
+    // quick keyboard accessibility: press "m" to open mailto (convenient)
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey){
+        window.location.href = 'mailto:arseniy@yourmail.com';
+      }
+    });
+
+    // smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const t = document.querySelector(this.getAttribute('href'));
+        if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    function scrollToTop(e){
+      e.preventDefault();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
